@@ -1,19 +1,26 @@
 "use client";
 import { useState } from "react";
-import { MapContainer, TileLayer, LayersControl } from "react-leaflet";
+import { MapContainer, TileLayer } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
+import { forestTileUrl } from "./forestTiles.mjs";
+import OpenStreetMapLayer from "./OpenStreetMapLayer";
+import MapLegend from "./MapLegend";
 
 export default function MapComponent() {
     const [showDeforestation, setShowDeforestation] = useState(true);
+    const overlayUrl = forestTileUrl(process.env.NEXT_PUBLIC_GFW_API_KEY);
+    const overlayVisible = overlayUrl && showDeforestation;
 
     return (
         <div className="relative">
-            <button
-                onClick={() => setShowDeforestation(prev => !prev)}
-                className="absolute top-2 right-2 z-[1000] bg-white py-1 px-3 text-sm rounded shadow"
-            >
-                {showDeforestation ? "Hide" : "Show"} Deflorestação
-            </button>
+            {overlayUrl && (
+                <button
+                    onClick={() => setShowDeforestation(prev => !prev)}
+                    className="absolute top-2 right-2 z-[1000] bg-white py-1 px-3 text-sm rounded shadow"
+                >
+                    {showDeforestation ? "Ocultar" : "Mostrar"} desflorestação
+                </button>
+            )}
 
             <MapContainer
                 center={[39.5, -8]}
@@ -21,16 +28,17 @@ export default function MapComponent() {
                 scrollWheelZoom
                 className="w-full h-[600px] rounded-lg shadow-lg"
             >
-                <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" attribution="&copy; OSM contributors" />
+                <OpenStreetMapLayer />
 
-                {showDeforestation && (
+                {overlayVisible && (
                     <TileLayer
-                        url={`https://tiles.globalforestwatch.org/umd_tree_cover_loss/v1.11/tcd_30/{z}/{x}/{y}.png?x-api-key=${process.env.NEXT_PUBLIC_GFW_API_KEY}`}
+                        url={overlayUrl}
                         opacity={0.4}
                         attribution="© Global Forest Watch"
                     />
                 )}
             </MapContainer>
+            {overlayVisible && <MapLegend />}
         </div>
     );
 }

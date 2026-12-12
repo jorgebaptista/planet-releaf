@@ -1,4 +1,5 @@
-"use client";
+import Image from "next/image";
+import Link from "next/link";
 import { Leaf, Trees, MapPin } from "lucide-react";
 
 const packages = [
@@ -9,7 +10,7 @@ const packages = [
         co2: 5,
         location: "Alentejo, Portugal",
         price: "€2,500",
-        image: "/images/sobreiro.jpg", // Substituir por imagens reais mais tarde
+        image: "/images/sobreiro.jpg",
     },
     {
         title: "Pinheiro Bravo Package",
@@ -39,15 +40,20 @@ export default function CarbonCreditPackages({ id }) {
             </h2>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-                {packages.map((pkg, idx) => (
+                {packages.map((pkg) => (
                     <div
-                        key={idx}
+                        key={pkg.image}
                         className="bg-white rounded-xl shadow-xl overflow-hidden hover:shadow-2xl transition duration-300 flex flex-col h-full"
                     >
-                        <div
-                            className="h-40 bg-cover bg-center"
-                            style={{ backgroundImage: `url(${pkg.image})` }}
-                        />
+                        <div className="relative h-40 shrink-0">
+                            <Image
+                                src={pkg.image}
+                                alt=""
+                                fill
+                                sizes="(min-width: 1216px) 363px, (min-width: 768px) 33vw, 100vw"
+                                className="object-cover"
+                            />
+                        </div>
                         <div className="p-6 flex flex-col justify-between h-full gap-4">
                             <h3 className="text-xl font-semibold text-green-700">
                                 {pkg.title}
@@ -66,9 +72,9 @@ export default function CarbonCreditPackages({ id }) {
                                 </div>
                             </div>
                             <div className="text-lg font-bold text-green-800">{pkg.price}</div>
-                            <button className="w-full bg-green-700 hover:bg-green-800 text-white font-semibold py-2 rounded shadow transition-transform hover:-translate-y-1 duration-300">
-                                🌳 Adquirir Créditos
-                            </button>
+                            <Link href="/login" className="w-full text-center bg-green-700 hover:bg-green-800 text-white font-semibold py-2 rounded shadow transition-transform hover:-translate-y-1 duration-300">
+                                🌳 Experimentar a demonstração
+                            </Link>
                         </div>
                     </div>
                 ))}
