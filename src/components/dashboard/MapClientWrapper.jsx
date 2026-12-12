@@ -1,9 +1,10 @@
 "use client";
 import dynamic from "next/dynamic";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import toast, { Toaster } from "react-hot-toast";
 import ZoneImpactPanel from "@/components/dashboard/ZoneImpactPanel";
+import { missionImpact } from "./mission.mjs";
 
 // Dynamically import MapWithZones without SSR
 const MapWithZones = dynamic(() => import("./MapWithZones"), { ssr: false });
@@ -12,19 +13,12 @@ export default function MapClientWrapper() {
     const [selectedZone, setSelectedZone] = useState(null);
     const [showPanel, setShowPanel] = useState(false);
     const [droneTarget, setDroneTarget] = useState(null);
+    const [missionComplete, setMissionComplete] = useState(false);
     const router = useRouter();
 
     // When a zone is clicked on the map, show the impact panel.
     const handleZoneSelected = (zone) => {
-        // Enrich the zone with demo impact values
-        const enrichedZone = {
-            ...zone,
-            hectares: 5,
-            trees: 250,
-            co2: 4.2,
-            cost: 1250,
-        };
-        setSelectedZone(enrichedZone);
+        setSelectedZone({ ...zone, ...missionImpact });
         setShowPanel(true);
     };
 
@@ -36,7 +30,7 @@ export default function MapClientWrapper() {
             zone.coords.reduce((acc, c) => acc + c[1], 0) / zone.coords.length,
         ];
         // Set the drone target; this triggers the animation in MapWithZones
-        setDroneTarget(zoneCenter);
+        setDroneTarget(current => current ?? zoneCenter);
         setShowPanel(false);
     };
 
@@ -51,10 +45,16 @@ export default function MapClientWrapper() {
                 fontWeight: "bold",
             },
         });
-        setTimeout(() => {
+        setMissionComplete(true);
+    };
+
+    useEffect(() => {
+        if (!missionComplete) return;
+        const redirect = setTimeout(() => {
             router.push("/dashboard?missionSuccess=true");
         }, 4000);
-    };
+        return () => clearTimeout(redirect);
+    }, [missionComplete, router]);
 
     return (
         <>

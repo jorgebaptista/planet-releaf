@@ -1,7 +1,6 @@
 "use client";
-import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { dashboardTotals, initialTotals } from "./mission.mjs";
 import { TrendingUp, Trees, AreaChart, Euro, Leaf, Award, Users, ArrowUpRight } from "lucide-react";
 import CountUp from "react-countup";
 import Confetti from "react-confetti";
@@ -14,63 +13,38 @@ export default function CompanyDashboard() {
     const searchParams = useSearchParams();
     const missionSuccess = searchParams.get("missionSuccess");
 
-    const [treesPlanted, setTreesPlanted] = useState(2450);
-    const [co2Offset, setCo2Offset] = useState(35.2);
-    const [animate, setAnimate] = useState(false);
-    const [showConfetti, setShowConfetti] = useState(false);
-
-    useEffect(() => {
-        if (missionSuccess) {
-            setAnimate(true);
-            setShowConfetti(true);
-
-            // Simulate metrics update after drone mission success
-            setTimeout(() => {
-                setTreesPlanted((prev) => prev + 250);
-                setCo2Offset((prev) => prev + 4.2);
-                setAnimate(false);
-            }, 1500);
-
-            // Stop confetti after a few seconds
-            setTimeout(() => {
-                setShowConfetti(false);
-            }, 5000);
-        }
-    }, [missionSuccess]);
+    const totals = dashboardTotals(missionSuccess);
 
     return (
 
-        <div className="min-h-screen bg-gradient-to-b from-green-50 to-white p-8 relative">
-            {showConfetti && <Confetti recycle={false} numberOfPieces={500} />}
+        <div className="min-h-screen bg-gradient-to-b from-green-50 to-white p-4 sm:p-8 relative">
+            {missionSuccess === "true" && <Confetti recycle={false} numberOfPieces={500} />}
             <div className="max-w-6xl mx-auto">
                 {/* Header */}
-                <div className="flex justify-between items-center mb-8">
+                <div className="flex flex-col gap-4 sm:flex-row sm:justify-between sm:items-center mb-8">
                     <div>
                         <h1 className="text-3xl font-bold text-green-800">GreenCorp Ltd.</h1>
                         <p className="text-gray-600">Plano de Sustentabilidade Avançado</p>
                     </div>
-                    <Link href="/dashboard/map">
-                        <button className="bg-green-600 hover:bg-green-700 text-white py-2 px-4 rounded shadow">
-                            Escolher Área para Reflorestar →
-                        </button>
+                    <Link href="/dashboard/map" className="bg-green-700 hover:bg-green-800 text-white py-2 px-4 rounded shadow">
+                        Escolher Área para Reflorestar →
                     </Link>
                 </div>
 
                 {/* Metrics Section */}
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
                     <MetricCard
-                        animate={animate}
                         icon={TrendingUp}
                         label="Compensação de CO₂"
-                        value={co2Offset}
-                        prevValue={co2Offset - 4.2}
+                        value={totals.co2}
+                        prevValue={initialTotals.co2}
+                        decimals={1}
                     />
                     <MetricCard
-                        animate={animate}
                         icon={Trees}
                         label="Árvores Plantadas"
-                        value={treesPlanted}
-                        prevValue={treesPlanted - 250}
+                        value={totals.trees}
+                        prevValue={initialTotals.trees}
                     />
                     <MetricCard icon={AreaChart} label="Hectares Restaurados" value="12 ha" />
                     <MetricCard icon={Euro} label="Total Investido" value="€15,000" />
@@ -109,22 +83,13 @@ export default function CompanyDashboard() {
     );
 }
 
-function MetricCard({ icon: Icon, label, value, prevValue, animate }) {
-    const [showArrow, setShowArrow] = useState(false);
-
-    useEffect(() => {
-        if (animate) {
-            setShowArrow(true);
-            const timeout = setTimeout(() => setShowArrow(false), 2000);
-            return () => clearTimeout(timeout);
-        }
-    }, [animate]);
-
+function MetricCard({ icon: Icon, label, value, prevValue = value, decimals = 0 }) {
     const isNumber = typeof value === "number";
+    const increased = isNumber && value > prevValue;
 
     return (
         <div
-            className={`bg-white rounded-lg shadow p-4 flex items-center gap-4 ${animate ? "animate-pulse" : ""
+            className={`bg-white rounded-lg shadow p-4 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 ${increased ? "motion-safe:animate-pulse motion-safe:[animation-iteration-count:1]" : ""
                 }`}
         >
             <Icon className="text-green-600" size={28} />
@@ -132,8 +97,9 @@ function MetricCard({ icon: Icon, label, value, prevValue, animate }) {
                 <div className="flex items-center gap-1 text-xl font-semibold text-green-800">
                     {isNumber ? (
                         <CountUp
-                            start={animate ? prevValue : value}
+                            start={prevValue}
                             end={value}
+                            decimals={decimals}
                             duration={2}
                             separator=","
                         />
@@ -141,8 +107,8 @@ function MetricCard({ icon: Icon, label, value, prevValue, animate }) {
                     ) : (
                         value
                     )}
-                    {showArrow && (
-                        <ArrowUpRight size={18} className="text-green-500 animate-bounce" />
+                    {increased && (
+                        <ArrowUpRight size={18} className="text-green-500" />
                     )}
                 </div>
                 <div className="text-sm text-gray-500">{label}</div>

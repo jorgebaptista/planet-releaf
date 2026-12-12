@@ -1,29 +1,11 @@
-# 📦 Dependencies
+# Dependencies and map configuration
 
-This document lists the core dependencies used in the project, including libraries, frameworks, and tools.
+The Next.js app uses React Leaflet for maps and Recharts for dashboard charts. See [package.json](../package.json) for scripts and direct dependencies and [package-lock.json](../package-lock.json) for the versions installed by `npm ci`.
 
-## 🚀 Core Dependencies
+## Map layers
 
-- **[Next.js](https://nextjs.org/)** – Full-stack React framework
-- **[Tailwind CSS](https://tailwindcss.com/)** – Utility-first CSS framework
+OpenStreetMap supplies the base tiles. The browser requests them directly, so the maps need a network connection.
 
-## 🌍 Mapping & Visualization
+The public map at `/map` can also request tree cover loss tiles from Global Forest Watch. To enable the optional layer, set `NEXT_PUBLIC_GFW_API_KEY` in `.env.local` before starting the development server or building the app. The key is visible in browser requests. Use only a key intended for public use.
 
-- **[Leaflet](https://leafletjs.com/)** – Lightweight interactive maps
-- **[React-Leaflet](https://react-leaflet.js.org/)** – Leaflet integration for React
-- **[Leaflet.heat](https://github.com/Leaflet/Leaflet.heat)** – Heatmaps for deforestation zones
-
-## 📡 API & Data Fetching
-
-- **[Axios](https://axios-http.com/)** – API requests
-- **[SWR](https://swr.vercel.app/)** – Data fetching with caching (for API requests with a high frequency)
-
-## 📊 Charts & Analytics
-
-- **[Chart.js](https://www.chartjs.org/)** – Graphs & data visualization
-- **[React-Chartjs-2](https://react-chartjs-2.js.org/)** – React wrapper for Chart.js
-
-## 📄 Certificates & Documents
-
-- **[html2canvas](https://html2canvas.hertzen.com/)** – Export UI as images
-- **[jsPDF](https://github.com/parallax/jsPDF)** – Generate PDFs for carbon credit certificates
+The dashboard’s planting zones and impact estimates are sample data independent of the map layers.

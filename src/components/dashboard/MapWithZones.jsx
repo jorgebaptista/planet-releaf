@@ -1,6 +1,7 @@
 "use client";
-import { MapContainer, TileLayer, Polygon, Marker } from "react-leaflet";
-import { useEffect, useState } from "react";
+import { MapContainer, Polygon, Marker } from "react-leaflet";
+import OpenStreetMapLayer from "@/components/OpenStreetMapLayer";
+import { useEffect, useEffectEvent, useState } from "react";
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 
@@ -36,22 +37,16 @@ const zones = [
 
 export default function MapWithZones({ onZoneSelected, droneTarget, onDroneAnimationEnd }) {
     const [selectedZone, setSelectedZone] = useState(null);
-    const [dronePos, setDronePos] = useState(null);
+    const [dronePos, setDronePos] = useState(droneLaunchCoords);
+    const finishFlight = useEffectEvent(() => onDroneAnimationEnd?.());
 
-    // Trigger drone animation when droneTarget changes
     useEffect(() => {
-        if (droneTarget) {
-            flyDrone(droneTarget);
-        }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [droneTarget]);
+        if (!droneTarget) return;
 
-    const flyDrone = (targetCoords) => {
-        setDronePos(droneLaunchCoords);
         const steps = 100;
         let currentStep = 0;
-        const latStep = (targetCoords[0] - droneLaunchCoords[0]) / steps;
-        const lngStep = (targetCoords[1] - droneLaunchCoords[1]) / steps;
+        const latStep = (droneTarget[0] - droneLaunchCoords[0]) / steps;
+        const lngStep = (droneTarget[1] - droneLaunchCoords[1]) / steps;
 
         const interval = setInterval(() => {
             currentStep++;
@@ -62,13 +57,14 @@ export default function MapWithZones({ onZoneSelected, droneTarget, onDroneAnima
 
             if (currentStep >= steps) {
                 clearInterval(interval);
-                // Drone animation finished; trigger callback.
-                onDroneAnimationEnd && onDroneAnimationEnd();
+                finishFlight();
             }
         }, 30);
-    };
+        return () => clearInterval(interval);
+    }, [droneTarget]);
 
     const handleZoneClick = (zone) => {
+        if (droneTarget) return;
         setSelectedZone(zone);
         // Immediately trigger callback to show the impact panel (no drone animation yet)
         onZoneSelected?.(zone);
@@ -77,7 +73,7 @@ export default function MapWithZones({ onZoneSelected, droneTarget, onDroneAnima
     return (
         <div className="w-full h-[600px] rounded-xl shadow-lg overflow-hidden">
             <MapContainer center={[39.5, -8]} zoom={7} scrollWheelZoom={true} className="w-full h-full z-0">
-                <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
+                <OpenStreetMapLayer />
                 {zones.map((zone) => (
                     <Polygon
                         key={zone.id}
@@ -91,7 +87,7 @@ export default function MapWithZones({ onZoneSelected, droneTarget, onDroneAnima
                         }}
                     />
                 ))}
-                {dronePos && <Marker position={dronePos} icon={droneIcon} />}
+                {droneTarget && <Marker position={dronePos} icon={droneIcon} />}
             </MapContainer>
         </div>
     );

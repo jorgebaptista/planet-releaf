@@ -37,10 +37,10 @@ export default function ZoneImpactPanel({ visible, onClose, zoneData, onConfirm 
                         </h2>
 
                         <div className="space-y-3 text-sm text-gray-700">
-                            <StatRow icon={<TreePine />} label="Hectares a Reflorestar" value={`${zoneData?.hectares ?? 5} ha`} />
-                            <StatRow icon={<Leaf />} label="Árvores Estimadas" value={`${zoneData?.trees ?? 250} árvores`} />
-                            <StatRow icon={<TrendingUp />} label="Ganho de CO₂ Compensado" value={`${zoneData?.co2 ?? 4.2} toneladas`} />
-                            <StatRow icon={<Euro />} label="Custo Estimado" value={`€${zoneData?.cost ?? 1250}`} />
+                            <StatRow icon={<TreePine />} label="Hectares a Reflorestar" value={`${zoneData.hectares} ha`} />
+                            <StatRow icon={<Leaf />} label="Árvores Estimadas" value={`${zoneData.trees} árvores`} />
+                            <StatRow icon={<TrendingUp />} label="Ganho de CO₂ Compensado" value={`${zoneData.co2} toneladas`} />
+                            <StatRow icon={<Euro />} label="Custo Estimado" value={`€${zoneData.cost}`} />
                         </div>
 
                         <button
