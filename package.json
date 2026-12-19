@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
+    "check:export": "node tests/check-export.mjs",
     "lint": "eslint src tests --max-warnings=0",
     "test": "node --test"
   },

@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import StatsSection from "@/components/home/StatsSection";
 import AboutSection from "@/components/home/AboutSection";
 import CarbonCreditPackagesSection from "@/components/home/CarbonCreditPackagesSection";
@@ -33,9 +32,9 @@ export default function Home() {
           A reflorestar o planeta, uma árvore de cada vez.
         </p>
 
-        <Link href="/dashboard/map" className="mt-8 bg-green-600 hover:bg-green-700 text-white px-5 py-3 rounded-lg shadow">
+        <a href="/dashboard/map/" className="mt-8 bg-green-600 hover:bg-green-700 text-white px-5 py-3 rounded-lg shadow">
           Simular uma missão →
-        </Link>
+        </a>
         <p className="mt-3 text-sm text-green-800">Demonstração com dados fictícios. Não é necessário criar conta.</p>
       </main>
 

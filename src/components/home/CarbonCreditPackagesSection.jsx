@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import { Leaf, Trees, MapPin } from "lucide-react";
 
 const packages = [
@@ -72,9 +71,9 @@ export default function CarbonCreditPackages({ id }) {
                                 </div>
                             </div>
                             <div className="text-lg font-bold text-green-800">{pkg.price}</div>
-                            <Link href="/dashboard/map" className="w-full text-center bg-green-700 hover:bg-green-800 text-white font-semibold py-2 rounded shadow transition-transform hover:-translate-y-1 duration-300">
+                            <a href="/dashboard/map/" className="w-full text-center bg-green-700 hover:bg-green-800 text-white font-semibold py-2 rounded shadow transition-transform hover:-translate-y-1 duration-300">
                                 🌳 Simular uma missão
-                            </Link>
+                            </a>
                         </div>
                     </div>
                 ))}

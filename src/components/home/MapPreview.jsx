@@ -1,5 +1,4 @@
 "use client";
-import Link from "next/link";
 import { MapContainer } from "react-leaflet";
 import OpenStreetMapLayer from "@/components/OpenStreetMapLayer";
 import "leaflet/dist/leaflet.css";
@@ -27,9 +26,9 @@ export default function MapPreview() {
                 </div>
 
                 <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center">
-                    <Link href="/map" className="pointer-events-auto bg-green-700 hover:bg-green-800 text-white px-6 py-3 rounded-lg shadow-lg">
+                    <a href="/map/" className="pointer-events-auto bg-green-700 hover:bg-green-800 text-white px-6 py-3 rounded-lg shadow-lg">
                         Explorar Mapa →
-                    </Link>
+                    </a>
                 </div>
             </div>
         </section>
