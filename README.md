@@ -41,6 +41,6 @@ The build writes the site to `out/`. Serve that directory at the root of a stati
 python -m http.server 3000 --bind 127.0.0.1 --directory out
 ```
 
-[Vercel](vercel.json) serves these files directly. The browser runs the simulation, loads the bundled photos and requests map tiles from their providers. Changes to the optional public map key require a rebuild.
+Keep the Next.js preset on [Vercel](vercel.json) and leave its Output Directory setting unset. The builder reads the Next.js manifest from `.next/` and publishes the static files from `out/`. The browser runs the simulation, loads the bundled photos and requests map tiles from their providers. Changes to the optional public map key require a rebuild.
 
 [Dependencies and map configuration](docs/DEPENDENCIES.md) · [Credits](docs/CREDITS.md) · [MIT license](LICENSE)
