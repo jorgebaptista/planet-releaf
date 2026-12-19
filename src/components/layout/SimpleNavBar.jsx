@@ -9,7 +9,7 @@ export default function SimpleNavBar() {
                 <Image src="/planet-releaf-logo.svg" alt="Planet ReLeaf Logo" width={32} height={32} />
                 <span className="text-lg font-bold text-green-800">Planet ReLeaf</span>
             </Link>
-            <Link href="/" className="text-green-700 hover:underline font-semibold">← Home</Link>
+            <Link href="/" className="text-green-700 hover:underline font-semibold">← Início</Link>
         </nav>
     );
 }

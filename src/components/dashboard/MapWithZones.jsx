@@ -1,5 +1,5 @@
 "use client";
-import { MapContainer, Polygon, Marker } from "react-leaflet";
+import { MapContainer, Polygon, Marker, Tooltip } from "react-leaflet";
 import OpenStreetMapLayer from "@/components/OpenStreetMapLayer";
 import { useEffect, useEffectEvent, useState } from "react";
 import "leaflet/dist/leaflet.css";
@@ -15,7 +15,8 @@ const droneLaunchCoords = [39.5, -8];
 const zones = [
     {
         id: "zone-1",
-        name: "Alentejo Zona A",
+        name: "Alentejo",
+        location: "no Alentejo",
         coords: [
             [38.5, -8.5],
             [38.6, -8.5],
@@ -25,7 +26,8 @@ const zones = [
     },
     {
         id: "zone-2",
-        name: "Serra da Estrela Zona",
+        name: "Serra da Estrela",
+        location: "na Serra da Estrela",
         coords: [
             [40.3, -7.7],
             [40.4, -7.7],
@@ -71,7 +73,7 @@ export default function MapWithZones({ onZoneSelected, droneTarget, onDroneAnima
     };
 
     return (
-        <div className="w-full h-[600px] rounded-xl shadow-lg overflow-hidden">
+        <div className="w-full h-[clamp(360px,65svh,600px)] rounded-xl shadow-lg overflow-hidden">
             <MapContainer center={[39.5, -8]} zoom={7} scrollWheelZoom={true} className="w-full h-full z-0">
                 <OpenStreetMapLayer />
                 {zones.map((zone) => (
@@ -85,9 +87,21 @@ export default function MapWithZones({ onZoneSelected, droneTarget, onDroneAnima
                         eventHandlers={{
                             click: () => handleZoneClick(zone),
                         }}
-                    />
+                    >
+                        {!droneTarget && (
+                            <Tooltip permanent interactive direction="top" offset={[0, -6]} opacity={1}>
+                                <button
+                                    type="button"
+                                    className="min-h-11 px-2 text-sm font-bold text-green-800 hover:underline cursor-pointer"
+                                    onClick={() => handleZoneClick(zone)}
+                                >
+                                    {zone.name}
+                                </button>
+                            </Tooltip>
+                        )}
+                    </Polygon>
                 ))}
-                {droneTarget && <Marker position={dronePos} icon={droneIcon} />}
+                {droneTarget && <Marker position={dronePos} icon={droneIcon} alt="Drone em voo" />}
             </MapContainer>
         </div>
     );

@@ -21,15 +21,12 @@ export default function NavBar() {
                 <a href="#contacto">Contacto</a>
             </div>
 
-            {/* login btn */}
-            <Link href="/login" className="hidden md:block">
-                <button className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded">
-                    Login Empresas →
-                </button>
+            <Link href="/dashboard" className="hidden md:block bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded">
+                Painel da empresa →
             </Link>
 
             {/* mobile hamburger */}
-            <button onClick={() => setOpen(!open)} className="md:hidden text-green-800">
+            <button aria-label={open ? "Fechar menu" : "Abrir menu"} aria-expanded={open} onClick={() => setOpen(!open)} className="md:hidden text-green-800">
                 ☰
             </button>
 
@@ -42,10 +39,8 @@ export default function NavBar() {
                 <a href="#pacotes" className="text-green-800">Pacotes</a>
                 <a href="#about" className="text-green-800">Sobre</a>
                 <a href="#contacto" className="text-green-800">Contacto</a>
-                <Link href="/login" className="mx-auto">
-                    <button className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded">
-                    Login Empresas →
-                    </button>
+                <Link href="/dashboard" className="mx-auto bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded">
+                    Painel da empresa →
                 </Link>
                 </div>
             )}

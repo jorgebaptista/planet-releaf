@@ -16,11 +16,11 @@ export default function CO2OffsetChart() {
             <LineChart data={data}>
                 <CartesianGrid strokeDasharray="3 3" />
                 <XAxis dataKey="month" />
-                <YAxis unit="t" />
-                <Tooltip />
+                <YAxis unit=" t" width={42} />
+                <Tooltip formatter={value => `${value.toLocaleString("pt-PT")} t`} />
                 <Legend />
-                <Line type="monotone" dataKey="target" name="Target" stroke="#8884d8" strokeWidth={2} />
-                <Line type="monotone" dataKey="actual" name="Actual" stroke="#2e7d32" strokeWidth={2} />
+                <Line type="monotone" dataKey="target" name="Meta" stroke="#8884d8" strokeWidth={2} />
+                <Line type="monotone" dataKey="actual" name="Compensação" stroke="#2e7d32" strokeWidth={2} />
             </LineChart>
         </ResponsiveContainer>
     );

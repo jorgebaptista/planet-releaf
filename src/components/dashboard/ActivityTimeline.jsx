@@ -2,15 +2,15 @@
 import { MapPin, CalendarCheck, Award } from "lucide-react";
 
 const activities = [
-    { date: "2025-03-01", text: "Reforestation Drone Mission completed in Serra da Estrela (250 trees).", icon: MapPin },
-    { date: "2025-02-20", text: "Reached milestone: 30 tons of CO₂ offset!", icon: CalendarCheck },
-    { date: "2025-02-10", text: "Earned Gold Sustainability Certification.", icon: Award },
+    { date: "01/03/2025", text: "Missão concluída na Serra da Estrela (250 árvores).", icon: MapPin },
+    { date: "20/02/2025", text: "Atingida a meta de 30 toneladas de CO₂ compensadas.", icon: CalendarCheck },
+    { date: "10/02/2025", text: "Certificação de sustentabilidade de nível ouro obtida.", icon: Award },
 ];
 
 export default function ActivityTimeline() {
     return (
         <section className="my-8">
-            <h3 className="text-xl font-bold text-green-800 mb-4">Recent Activities</h3>
+            <h3 className="text-xl font-bold text-green-800 mb-4">Atividade recente</h3>
             <div className="space-y-4">
                 {activities.map((act, idx) => (
                     <div key={idx} className="flex items-start gap-3">
