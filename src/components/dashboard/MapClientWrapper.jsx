@@ -1,7 +1,6 @@
 "use client";
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
 import toast, { Toaster } from "react-hot-toast";
 import ZoneImpactPanel from "@/components/dashboard/ZoneImpactPanel";
 import { missionImpact } from "./mission.mjs";
@@ -17,7 +16,6 @@ export default function MapClientWrapper() {
     const [showPanel, setShowPanel] = useState(false);
     const [droneTarget, setDroneTarget] = useState(null);
     const [missionComplete, setMissionComplete] = useState(false);
-    const router = useRouter();
 
     // When a zone is clicked on the map, show the impact panel.
     const handleZoneSelected = (zone) => {
@@ -54,10 +52,10 @@ export default function MapClientWrapper() {
     useEffect(() => {
         if (!missionComplete) return;
         const redirect = setTimeout(() => {
-            router.replace("/dashboard?missionSuccess=true");
+            window.location.replace("/dashboard/?missionSuccess=true");
         }, resultDuration);
         return () => clearTimeout(redirect);
-    }, [missionComplete, router]);
+    }, [missionComplete]);
 
     return (
         <>

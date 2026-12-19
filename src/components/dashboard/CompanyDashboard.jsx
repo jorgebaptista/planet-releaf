@@ -4,7 +4,6 @@ import { dashboardTotals, formatCost, initialTotals } from "./mission.mjs";
 import { TrendingUp, Trees, AreaChart, Euro, Leaf, Award, Users, ArrowUpRight } from "lucide-react";
 import CountUp from "react-countup";
 import Confetti from "react-confetti";
-import Link from "next/link";
 import CO2OffsetChart from "@/components/dashboard/CO2OffsetChart";
 import TreeSpeciesChart from "@/components/dashboard/TreeSpeciesChart";
 import ActivityTimeline from "@/components/dashboard/ActivityTimeline";
@@ -26,9 +25,9 @@ export default function CompanyDashboard() {
                         <h1 className="text-3xl font-bold text-green-800">GreenCorp Ltd.</h1>
                         <p className="text-gray-600">Demonstração com dados fictícios</p>
                     </div>
-                    <Link href="/dashboard/map" className="bg-green-700 hover:bg-green-800 text-white py-2 px-4 rounded shadow">
+                    <a href="/dashboard/map/" className="bg-green-700 hover:bg-green-800 text-white py-2 px-4 rounded shadow">
                         Simular uma missão →
-                    </Link>
+                    </a>
                 </div>
 
                 {/* Metrics Section */}

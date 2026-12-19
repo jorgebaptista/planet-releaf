@@ -30,6 +30,17 @@ The [public map](https://planet-releaf.vercel.app/map) also links to the simulat
 npm run lint
 npm test
 npm run build
+npm run check:export
 ```
+
+## Static hosting
+
+The build writes the site to `out/`. Serve that directory at the root of a static host with directory indexes enabled. To preview it locally with Python 3, run the following command and open [localhost:3000](http://localhost:3000).
+
+```sh
+python -m http.server 3000 --bind 127.0.0.1 --directory out
+```
+
+[Vercel](vercel.json) serves these files directly. The browser runs the simulation, loads the bundled photos and requests map tiles from their providers. Changes to the optional public map key require a rebuild.
 
 [Dependencies and map configuration](docs/DEPENDENCIES.md) · [Credits](docs/CREDITS.md) · [MIT license](LICENSE)

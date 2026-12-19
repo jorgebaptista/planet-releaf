@@ -1,6 +1,9 @@
-import { redirect } from "next/navigation";
-
-/** Keep old bookmarks working without asking visitors for credentials. */
+/** Preserve old bookmarks on hosts that serve only files, including without JavaScript. */
 export default function LoginPage() {
-    redirect("/dashboard");
+    return (
+        <>
+            <meta httpEquiv="refresh" content="0;url=/dashboard/" />
+            <a href="/dashboard/">Abrir o painel da empresa</a>
+        </>
+    );
 }

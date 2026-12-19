@@ -5,5 +5,7 @@ import nextTypeScript from "eslint-config-next/typescript";
 export default defineConfig([
   ...nextVitals,
   ...nextTypeScript,
-  globalIgnores(["old/**"]),
+  // Static navigation loads each exported index.html without prefetching route segments.
+  { rules: { "@next/next/no-html-link-for-pages": "off" } },
+  globalIgnores(["old/**", "out/**"]),
 ]);
