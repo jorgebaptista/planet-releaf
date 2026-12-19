@@ -17,12 +17,12 @@ Open [localhost:3000](http://localhost:3000). The demo needs no account or API k
 
 ## Take a tour
 
-1. Compare the tree packages on the home page and explore Portugal on the [public map](http://localhost:3000/map).
-2. Return home, choose **Login de Empresas** and continue to GreenCorp’s dashboard. The demo skips authentication, so you can leave your own credentials out.
-3. Choose **Escolher Área para Reflorestar**, select a zone and review its estimated cost and impact.
-4. Choose **Lançar Missão de Reflorestação** to watch the drone animation. When you return to the dashboard, the counters add 250 trees and 4.2 tonnes of CO₂.
+1. Choose **Simular uma missão** on the home page to open the [planting map](https://planet-releaf.vercel.app/dashboard/map).
+2. Select **Alentejo** or **Serra da Estrela**. You can use the labels with a mouse, touch or keyboard.
+3. Review the estimates and choose **Lançar missão simulada**. The drone flies to the selected area.
+4. GreenCorp’s dashboard adds 250 trees, 4.2 tonnes of CO₂, 5 hectares and €1,250 to the sample totals. Open **Painel da empresa** from the home page to see the original figures.
 
-Every zone uses the same sample figures. The prototype simulates the flight and dashboard updates in the browser. It saves no mission history and issues no carbon credits.
+The [public map](https://planet-releaf.vercel.app/map) also links to the simulation. Every zone uses the same sample figures. The prototype simulates the flight and dashboard updates in the browser. It saves no mission history and issues no carbon credits.
 
 ## Local checks
 

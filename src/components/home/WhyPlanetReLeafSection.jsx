@@ -13,9 +13,9 @@ export default function WhyPlanetReviewSection() {
                     </p>
                 </div>
                 <div className="bg-green-50 p-6 rounded-lg shadow">
-                    <h3 className="text-xl font-semibold text-green-700">📊 Métricas em Tempo Real</h3>
+                    <h3 className="text-xl font-semibold text-green-700">📊 Métricas de impacto</h3>
                     <p className="text-gray-600 mt-2">
-                        Impacto transparente e mensurável. Veja os resultados dos seus investimentos em tempo real.
+                        Veja como a missão altera os indicadores de sustentabilidade da empresa.
                     </p>
                 </div>
                 <div className="bg-green-50 p-6 rounded-lg shadow">

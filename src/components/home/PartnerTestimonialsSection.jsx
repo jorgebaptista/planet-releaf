@@ -2,7 +2,7 @@ export default function PartnerTestimonialsSection() {
     return (
         <section className="py-12 px-4 sm:px-8 bg-white">
             <h2 className="text-3xl font-bold text-green-800 text-center mb-8">
-                O que dizem os nossos parceiros?
+                Testemunhos fictícios
             </h2>
             <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-8">
                 <div className="bg-green-50 p-6 rounded shadow">

@@ -4,30 +4,30 @@ import { Leaf, Trees, MapPin } from "lucide-react";
 
 const packages = [
     {
-        title: "Sobreiro Package",
-        description: "Reflorestação de sobreiros no Alentejo—uma espécie nativa resiliente a incêndios.",
+        title: "Sobreiro",
+        description: "Reflorestação de sobreiros no Alentejo, uma espécie nativa resiliente a incêndios.",
         trees: 100,
         co2: 5,
         location: "Alentejo, Portugal",
-        price: "€2,500",
+        price: "2 500 €",
         image: "/images/sobreiro.jpg",
     },
     {
-        title: "Pinheiro Bravo Package",
+        title: "Pinheiro-bravo",
         description: "Recuperação de áreas afetadas por incêndios florestais na Serra da Estrela.",
         trees: 250,
         co2: 10,
         location: "Serra da Estrela",
-        price: "€5,000",
+        price: "5 000 €",
         image: "/images/pinheiro.jpg",
     },
     {
-        title: "Carvalho Package",
+        title: "Carvalho",
         description: "Restauração de florestas mistas de carvalhos e espécies nativas em Trás-os-Montes.",
         trees: 500,
         co2: 25,
         location: "Trás-os-Montes",
-        price: "€10,000",
+        price: "10 000 €",
         image: "/images/carvalho.jpg",
     },
 ];
@@ -36,7 +36,7 @@ export default function CarbonCreditPackages({ id }) {
     return (
         <section id={id} className="py-16 px-4 sm:px-8 bg-gradient-to-b from-green-50 to-white">
             <h2 className="text-3xl font-bold text-center text-green-800 mb-10">
-                🌲 Comprar Créditos de Carbono
+                🌲 Pacotes de reflorestação simulados
             </h2>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
@@ -72,8 +72,8 @@ export default function CarbonCreditPackages({ id }) {
                                 </div>
                             </div>
                             <div className="text-lg font-bold text-green-800">{pkg.price}</div>
-                            <Link href="/login" className="w-full text-center bg-green-700 hover:bg-green-800 text-white font-semibold py-2 rounded shadow transition-transform hover:-translate-y-1 duration-300">
-                                🌳 Experimentar a demonstração
+                            <Link href="/dashboard/map" className="w-full text-center bg-green-700 hover:bg-green-800 text-white font-semibold py-2 rounded shadow transition-transform hover:-translate-y-1 duration-300">
+                                🌳 Simular uma missão
                             </Link>
                         </div>
                     </div>

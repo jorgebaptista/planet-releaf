@@ -6,8 +6,11 @@ import toast, { Toaster } from "react-hot-toast";
 import ZoneImpactPanel from "@/components/dashboard/ZoneImpactPanel";
 import { missionImpact } from "./mission.mjs";
 
-// Dynamically import MapWithZones without SSR
-const MapWithZones = dynamic(() => import("./MapWithZones"), { ssr: false });
+const resultDuration = 2300;
+const MapWithZones = dynamic(() => import("./MapWithZones"), {
+    ssr: false,
+    loading: () => <p role="status">A carregar as zonas de plantação…</p>,
+});
 
 export default function MapClientWrapper() {
     const [selectedZone, setSelectedZone] = useState(null);
@@ -34,10 +37,10 @@ export default function MapClientWrapper() {
         setShowPanel(false);
     };
 
-    // Callback when drone animation ends.
+    // Keep the result visible briefly before returning to the dashboard.
     const handleDroneAnimationEnd = () => {
-        toast.success(`🎉 Missão sucedida em ${selectedZone.name}!`, {
-            duration: 4000,
+        toast.success(`🎉 Missão concluída ${selectedZone.location}!`, {
+            duration: resultDuration,
             position: "top-center",
             style: {
                 background: "#4caf50",
@@ -51,8 +54,8 @@ export default function MapClientWrapper() {
     useEffect(() => {
         if (!missionComplete) return;
         const redirect = setTimeout(() => {
-            router.push("/dashboard?missionSuccess=true");
-        }, 4000);
+            router.replace("/dashboard?missionSuccess=true");
+        }, resultDuration);
         return () => clearTimeout(redirect);
     }, [missionComplete, router]);
 

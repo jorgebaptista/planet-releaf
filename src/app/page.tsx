@@ -25,7 +25,7 @@ export default function Home() {
           priority
         />
 
-        <h1 className="text-5xl font-extrabold mt-6 text-green-800">
+        <h1 className="text-5xl max-sm:text-[min(10vw,3rem)] max-sm:leading-tight font-extrabold mt-6 text-green-800">
           Planet ReLeaf
         </h1>
 
@@ -33,8 +33,8 @@ export default function Home() {
           A reflorestar o planeta, uma árvore de cada vez.
         </p>
 
-        <Link href="/login" className="mt-8 bg-green-600 hover:bg-green-700 text-white px-5 py-3 rounded-lg shadow">
-          Login de Empresas →
+        <Link href="/dashboard/map" className="mt-8 bg-green-600 hover:bg-green-700 text-white px-5 py-3 rounded-lg shadow">
+          Simular uma missão →
         </Link>
         <p className="mt-3 text-sm text-green-800">Demonstração com dados fictícios. Não é necessário criar conta.</p>
       </main>
@@ -50,7 +50,7 @@ export default function Home() {
 
       {/* Footer */}
       <footer className="text-center py-4 text-green-800 text-sm">
-        © {new Date().getFullYear()} Planet ReLeaf — All rights reserved.
+        © {new Date().getFullYear()} Planet ReLeaf — Todos os direitos reservados.
       </footer>
     </div>
   );
